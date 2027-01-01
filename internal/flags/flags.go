@@ -110,14 +110,14 @@ func Parse(args []string, version string, r *runner.Runner) (ParseResult, error)
 
 	remove := app.Command("remove", "Remove a pinned command.")
 	remove.Note("Positional arguments:\n  COMMAND...  Pinned command text to remove.")
-	remove.Run(func(_ context.Context) error {
+	remove.RunFunc(func(_ context.Context) error {
 		return runner.RunRemove(*r, currentConfig(), runner.RemoveOptions{
 			Command: append([]string(nil), remove.Args()...),
 		})
 	})
 
 	list := app.Command("list", "List pinned commands.")
-	list.Run(func(_ context.Context) error {
+	list.RunFunc(func(_ context.Context) error {
 		return runner.RunList(*r, currentConfig())
 	})
 
